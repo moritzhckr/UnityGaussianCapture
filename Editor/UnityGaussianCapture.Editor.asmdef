@@ -1,0 +1,11 @@
+{
+  "name": "UnityGaussianCapture.Editor",
+  "references": [
+    "UnityGaussianCapture",
+    "Unity.EditorCoroutines.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}
