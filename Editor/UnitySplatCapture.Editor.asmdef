@@ -1,7 +1,7 @@
 {
-  "name": "UnityGaussianCapture.Editor",
+  "name": "UnitySplatCapture.Editor",
   "references": [
-    "UnityGaussianCapture",
+    "UnitySplatCapture",
     "Unity.EditorCoroutines.Editor"
   ],
   "includePlatforms": [

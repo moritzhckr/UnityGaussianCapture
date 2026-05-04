@@ -1,49 +1,63 @@
-# 🎥 UnityGaussianCapture
+# UnitySplatCapture
 
-**UnityGaussianCapture** is a Unity editor tool designed to capture 3D scenes and export data for neural rendering pipelines such as **Gaussian Splatting** and **4DGS**. It provides a streamlined interface for scene capture, sequence recording, and automated training.
+Unity-Tool zur Erstellung synthetischer Trainingsdaten für Gaussian Splatting. Rendert Szenen aus verschiedenen Kameraperspektiven und exportiert COLMAP-kompatible Daten für GS-Training.
+
+> **Fork von:** [KillianCartelier/UnityGaussianCapture](https://github.com/KillianCartelier/UnityGaussianCapture)
+> **Angepasst von:** Fraunhofer IAO - Team eXtended Environments
 
 ![Tool Overview](docs/images/Result.gif)
 
 ---
 
-## ✨ Features
+## Anwendungsfall: Baukran-Simulation
 
-- 🖼️ **Transparent rendering support**
-- 🎞️ **Sequence recording for 4DGS**
-- 🤖 **Automatic PostShot training after capture**
-- 🧩 **MeshCollider generation and refresh for SkinnedMeshRenderers** (for point cloud creation)
-- 📦 **Export formats**: `.psht`, `.ply`
-- 🧪 **Training profiles**: `Splat3`, `MCMC`, `ADC`
-- 🌀 **Dome Capture** and 🧊 **Volume Capture** modes
+Dieses Tool wird im Rahmen des **Leonhard Weiss Pilotprojekts** verwendet, um verschiedene Kamera-Konfigurationen für die Baufortschrittsdokumentation zu evaluieren:
+
+- Simulation von Kranbewegungen (Schwenk, Auslegerfahrt, Heben/Senken)
+- Rendering aus verschiedenen Kranpositionen
+- Export für Gaussian Splatting Training
+- Vergleich verschiedener Aufnahme-Szenarien
 
 ---
 
-## 🧰 UI Overview
+## Features
 
-### 🎛️ Camera Settings
+- **Transparent rendering support**
+- **Sequence recording for 4DGS**
+- **Automatic PostShot training after capture**
+- **MeshCollider generation and refresh for SkinnedMeshRenderers** (for point cloud creation)
+- **Export formats**: `.psht`, `.ply`
+- **Training profiles**: `Splat3`, `MCMC`, `ADC`
+- **Dome Capture** and **Volume Capture** modes
+
+---
+
+## UI Overview
+
+### Camera Settings
 - **Camera**: Select the Unity camera used for capture
 - **Resolution**: Width and height in pixels
 - **PointCloud/View**: Number of points per view
 
-### ⏱️ Capture Runtime
+### Capture Runtime
 - **Enable Runtime Capture**
 - **FPS / Duration**: Control frame rate and capture length
 - **Train On PostShot**: Automatically launch training after capture
 - **PostShot CLI Path**: Path to `postshot-cli.exe`
 - **Training Steps**: Number of training iterations
 
-### 💾 Output Format
+### Output Format
 - Choose between `.psht` and `.ply`
 
-### 🧪 Training Profile
+### Training Profile
 - Select from `Splat3`, `MCMC`, or `ADC`
 
-### 📁 Output Folder
+### Output Folder
 - Choose the destination folder for exported data
 
 ---
 
-## 🌀 Dome Capture
+## Dome Capture
 
 Capture views around a target using a dome configuration:
 
@@ -55,7 +69,7 @@ Capture views around a target using a dome configuration:
 
 ---
 
-## 🧊 Volume Capture
+## Volume Capture
 
 Capture views within a 3D volume grid:
 
@@ -64,36 +78,39 @@ Capture views within a 3D volume grid:
 - **Subdivisions**: Number of grid divisions along each axis
 - **Show Grid**: Toggle grid visualization
 
-## 📦 Installation (via Unity Package Manager)
-You can install UnityGaussianCapture directly from GitHub using Unity's Package Manager.
+---
 
-- Open your Unity project.
-- Go to Window → Package Manager.
-- Click the + button (top-left) → Add package from Git URL...
-- Paste the following URL:
-https://github.com/KillianCartelier/UnityGaussianCapture.git
-- Click Add. Unity will fetch and install the package.
+## Installation (via Unity Package Manager)
 
-
-
-
+1. Open your Unity project
+2. Go to **Window > Package Manager**
+3. Click the **+** button (top-left) > **Add package from Git URL...**
+4. Paste the repository URL
+5. Click **Add**
 
 ---
 
-## 🚀 Usage
+## Usage
 
-1. Add the `Camera Dome Gizmo` component to a GameObject.
-2. Add `Mesh Collider` component to objects you have in your scene.
-3. Configure camera, capture mode, and output settings (If you want to export a sequence, you need to hit play and pause).
-4. Click **Capture and Export COLMAP** to start the process.
-5. If enabled, PostShot training will launch automatically.
-6. Once the training is done, you can close the terminal window.
+1. Add the `Camera Dome Gizmo` component to a GameObject
+2. Add `Mesh Collider` component to objects in your scene
+3. Configure camera, capture mode, and output settings
+4. Click **Capture and Export COLMAP** to start the process
+5. If enabled, PostShot training will launch automatically
+
 ![How To Use](docs/images/HowTo.gif)
 
 ---
 
-## 🛠️ Requirements
+## Requirements
 
-- Unity 6.x
+- Unity 6.x (oder 2022.3+)
 - [PostShot](https://jawset.com/postshot) (optional, for training)
-- Editor Coroutines Package (com.unity.editorcoroutines)
+- Editor Coroutines Package (`com.unity.editorcoroutines`)
+
+---
+
+## Credits
+
+- **Original:** [KillianCartelier/UnityGaussianCapture](https://github.com/KillianCartelier/UnityGaussianCapture)
+- **Fork & Anpassungen:** Fraunhofer IAO, Team eXtended Environments
